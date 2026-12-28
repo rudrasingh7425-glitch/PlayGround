@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101519" />
+  <title>Night Shift — Street Trials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game-shell" aria-label="Night Shift Street Trials game">
+    <canvas id="scene" aria-label="3D street stunt game"></canvas>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Night Shift home"><span class="brand-mark">N<span>S</span></span><span class="brand-name">NIGHT<span>SHIFT</span></span></a>
+      <div class="event-label"><i></i><span>LIVE EVENT</span><b>·</b><span>OAKLAND, CA</span></div>
+      <button class="sound-button" id="sound-toggle" aria-label="Toggle sound"><span class="sound-bars"><i></i><i></i><i></i><i></i></span><span>SOUND ON</span></button>
+    </header>
+
+    <section class="intro" id="intro">
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE CITY IS YOURS</p>
+        <h1>OWN THE<br/><em>AFTER</em> HOURS<span class="title-dot">.</span></h1>
+        <p class="intro-description">One bike. One block. No second chances.<br/>Ride the line. Make the night yours.</p>
+        <button class="start-button" id="start-button"><span>DROP IN</span><span class="button-arrow">↗</span></button>
+        <div class="intro-foot"><span class="keycap">ENTER</span><span>TO JOIN THE SESSION</span></div>
+      </div>
+      <div class="event-card"><div class="event-card-top"><span>ROUND 01 / OPEN CLASS</span><span class="live-dot"></span></div><div class="event-name">THE<br/>NIGHT RUN</div><div class="event-card-bottom"><span>STREET TRIALS</span><span>01 — 04</span></div></div>
+      <div class="scroll-hint"><span>01</span><i></i><span>READY WHEN YOU ARE</span></div>
+    </section>
+
+    <section class="hud hidden" id="hud" aria-live="polite">
+      <div class="hud-score"><span class="hud-label">SESSION SCORE</span><strong id="score">000000</strong><span class="score-flash" id="score-flash"></span></div>
+      <div class="hud-center"><span class="lap-label">NIGHT RUN <b>01</b></span><div class="progress-track"><i id="progress-fill"></i><span class="checkpoint cp-one"></span><span class="checkpoint cp-two"></span><span class="checkpoint cp-three"></span></div><span class="distance-label" id="distance">0 M <b>·</b> 640 M</span></div>
+      <div class="hud-combo"><span class="hud-label">BEST COMBO</span><strong id="best-combo">—</strong><span class="combo-boost" id="combo-boost">x1.0</span></div>
+      <div class="trick-callout" id="trick-callout"><span class="trick-icon">✳</span><span id="trick-name">NO HANDER</span><b id="trick-points">+1,250</b></div>
+      <div class="air-meter" id="air-meter"><span>AIR CONTROL</span><div><i id="air-fill"></i></div><b id="air-state">LEVEL</b></div>
+      <div class="countdown hidden" id="countdown"><span>GET READY</span><b id="countdown-number">3</b></div>
+      <div class="toast" id="toast"></div>
+    </section>
+
+    <section class="controls-card hidden" id="controls-card">
+      <span class="controls-heading">RIDE THE LINE</span>
+      <div class="control-row"><span class="keycap">←</span><span class="keycap">→</span><span>LEAN / STEER</span></div>
+      <div class="control-row"><span class="keycap wide">SPACE</span><span>OLLIE / PUMP</span></div>
+      <div class="control-row"><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span>TRICK IN AIR</span></div>
+      <span class="controls-note">LAND CLEAN TO BANK YOUR COMBO</span>
+    </section>
+
+    <div class="mobile-controls hidden" id="mobile-controls">
+      <div class="mobile-steer"><button data-control="left" aria-label="Lean left">◀</button><button data-control="right" aria-label="Lean right">▶</button></div>
+      <button class="mobile-jump" data-control="jump" aria-label="Jump">OLLIE</button>
+      <div class="mobile-tricks"><button data-control="trick1">A</button><button data-control="trick2">S</button><button data-control="trick3">D</button></div>
+    </div>
+
+    <section class="result-panel hidden" id="result-panel">
+      <span class="eyebrow"><span class="eyebrow-line"></span> SESSION COMPLETE</span>
+      <h2 id="result-title">NIGHT<br/><em>MADE.</em></h2>
+      <div class="result-stats"><div><span>FINAL SCORE</span><b id="final-score">000000</b></div><div><span>BEST COMBO</span><b id="final-combo">—</b></div><div><span>STYLE RANK</span><b id="final-rank">C</b></div></div>
+      <button class="start-button" id="retry-button"><span>RUN IT BACK</span><span class="button-arrow">↗</span></button>
+      <p class="result-tip">THE STREETS WILL REMEMBER.</p>
+    </section>
+
+    <footer class="bottom-bar"><span>NS / ST-01</span><span class="footer-center">BUILT FOR THE BOLD <i>✳</i></span><span id="footer-status">AWAITING RIDER</span></footer>
+    <div class="flash-overlay" id="flash-overlay"></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
